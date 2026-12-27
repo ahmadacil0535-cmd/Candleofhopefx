@@ -1,208 +1,456 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Candle of Hope — لوحة التحكم</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg: #050f0c;
-      --panel: #0b1c17;
-      --line: rgba(52, 211, 153, 0.24);
-      --text: #eef6f3;
-      --muted: #9db3ac;
-      --emerald: #16b877;
-      --danger: #ef4444;
-      --gold: #e5b83b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, #103326 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      padding: 20px 14px 40px;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .top {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-      padding: 16px 18px; margin-bottom: 16px;
-    }
-    .brand { font-size: 20px; font-weight: 800; direction: ltr; color: var(--gold); }
-    .muted { color: var(--muted); font-size: 13px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-      padding: 20px; margin-bottom: 16px;
-    }
-    .capital { font-size: 34px; font-weight: 900; color: #34d399; margin: 6px 0 12px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    input, button {
-      width: 100%; height: 42px; border-radius: 10px; font-size: 14px;
-      font-family: inherit;
-    }
-    input {
-      background: #06130f; border: 1px solid var(--line); color: var(--text);
-      padding: 0 12px; margin-bottom: 10px; outline: none;
-    }
-    button { border: 0; font-weight: 800; cursor: pointer; }
-    .btn-dep { background: var(--emerald); color: #042015; }
-    .btn-wit { background: var(--danger); color: #fff; }
-    .btn-out {
-      width: auto; padding: 0 14px; height: 36px;
-      background: #132c24; color: var(--text); border: 1px solid var(--line);
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(148,178,170,0.14); text-align: right; }
-    .msg { margin-top: 10px; font-size: 13px; color: #6ee7b7; min-height: 20px; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candle of Hope - شمعة الأمل</title>
+<script src="https://jsdelivr.net"></script>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg-dark:#061811;--card-bg:#0b2219;--border-color:#163b2d;--gold-light:#fde047;--gold-mid:#eab308;--gold-dark:#a16207;--emerald:#10b981;--text-main:#f3f4f6;--text-muted:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background-color:var(--bg-dark);color:var(--text-main);padding:16px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.container{width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 4px;position:relative}
+.profile-badge{display:flex;align-items:center;gap:8px;cursor:pointer;background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);padding:5px 10px 5px 12px;border-radius:50px;transition:.2s;z-index:2}
+.profile-badge:active{transform:scale(.95)}
+.avatar-circle{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#1f2937 0%,#090d16 100%);border:1.5px solid #fde047;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(234,179,8,.3)}
+.avatar-circle svg{width:18px;height:18px;color:#fde047}
+.profile-name{font-size:14px;font-weight:700;color:#fef08a;max-width:85px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo-center{display:flex;align-items:center;gap:8px;direction:ltr;margin:0 auto}
+.logo-flame{width:36px;height:36px;filter:drop-shadow(0 0 10px rgba(234,179,8,.45))}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1.05}
+.logo-text-wrap span{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:800;background:linear-gradient(180deg,#fef08a 0%,#eab308 55%,#b45309 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card{background-color:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.balance-label{color:var(--text-muted);font-size:14px;margin-bottom:2px}
+.balance-amount{color:var(--emerald);font-size:40px;font-weight:800;direction:ltr;text-align:right;margin-bottom:14px}
+.shares-box{background:linear-gradient(90deg,rgba(234,179,8,.14) 0%,rgba(161,98,7,.08) 100%);border:1px solid rgba(234,179,8,.35);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.shares-info h3{color:#fef08a;font-size:16px;font-weight:700}
+.shares-info span{color:var(--text-muted);font-size:12px;display:block}
+.shares-value{color:#fde047;font-size:22px;font-weight:800}
+.limits-note{color:var(--text-muted);font-size:12px;line-height:1.6;margin-bottom:18px}
+.luxury-buttons-row{display:flex;gap:12px}
+.pill-btn-outer{flex:1;padding:3px;border-radius:50px;background:linear-gradient(135deg,#fde047 0%,#ca8a04 50%,#fef08a 100%);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;border:none}
+.pill-btn-outer:active{transform:scale(.96)}
+.pill-deposit-glow{box-shadow:0 0 18px rgba(16,185,129,.35),0 0 8px rgba(234,179,8,.3)}
+.pill-withdraw-glow{box-shadow:0 0 15px rgba(234,179,8,.25)}
+.pill-btn-inner{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;border-radius:46px;border:1px solid rgba(254,240,138,.45);height:100%}
+.pill-deposit-bg{background:radial-gradient(circle at top,#15803d 0%,#064e3b 100%)}
+.pill-withdraw-bg{background:radial-gradient(circle at top,#1f2937 0%,#090d16 100%)}
+.pill-icon{width:28px;height:28px;flex-shrink:0}
+.pill-text{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.pill-deposit-bg .pill-title{color:#fff;font-size:17px;font-weight:800}
+.pill-withdraw-bg .pill-title{color:#fde047;font-size:17px;font-weight:800}
+.pill-subtitle{color:#e5e7eb;font-size:10px;font-weight:600}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-box{background-color:var(--card-bg);border:1px solid rgba(234,179,8,.5);border-radius:20px;width:100%;max-width:420px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,.6),0 0 20px rgba(234,179,8,.15);animation:popIn .22s ease}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--border-color);padding-bottom:10px}
+.modal-header h3{color:#fde047;font-size:19px;font-weight:800}
+.close-btn{background:rgba(255,255,255,.08);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}
+.field-group{margin-bottom:14px}
+.field-group label{display:block;font-size:13px;color:#fef08a;margin-bottom:6px;font-weight:600}
+input[type="text"],input[type="number"],input[type="email"],input[type="password"]{width:100%;background-color:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;color:var(--text-main);font-size:14px;outline:none}
+input:focus{border-color:var(--gold-mid)}
+.file-upload-label{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:rgba(234,179,8,.08);border:1.5px dashed rgba(234,179,8,.5);border-radius:12px;padding:12px;color:#fde047;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
+.file-upload-label input[type="file"]{display:none}
+.wallet-copy-box{background:rgba(0,0,0,.4);border:1px solid rgba(16,185,129,.4);border-radius:10px;padding:10px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wallet-copy-box code{font-size:11px;color:#34d399;word-break:break-all;direction:ltr}
+.copy-small-btn{background:#10b981;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+.confirm-dialog{text-align:center;padding:10px 4px}
+.confirm-icon{width:56px;height:56px;margin:0 auto 12px;background:rgba(234,179,8,.15);border:2px solid #fde047;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fde047;font-size:28px}
+.confirm-dialog p{font-size:17px;font-weight:700;color:#fff;line-height:1.6;margin-bottom:20px}
+.btn-ok{width:100%;padding:12px;border-radius:50px;border:none;background:linear-gradient(135deg,#fde047 0%,#eab308 100%);color:#061811;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 15px rgba(234,179,8,.35)}
+.section-title{font-size:17px;font-weight:700;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}
+th{color:var(--text-muted);font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--border-color)}
+td{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.04)}
+.error-text{color:#f87171;font-size:13px;margin-bottom:10px;text-align:center;display:none}
+.hidden{display:none!important}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <div class="brand">Candle of Hope</div>
-        <div id="userEmail" class="muted">جاري التحقق من الجلسة...</div>
-        <div id="userStatus" class="muted"></div>
-      </div>
-      <button id="logoutBtn" class="btn-out" type="button">تسجيل الخروج</button>
+<div id="authSection" class="container hidden">
+    <div class="logo-center" style="margin-top:24px;margin-bottom:8px;">
+        <svg class="logo-flame" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#EAB308"/><stop offset="100%" stop-color="#A16207"/></linearGradient></defs><path d="M32 6C32 6 16 22 16 38C16 48.5 23.2 56 32 56C40.8 56 48 48.5 48 38C48 28 38 18 32 6ZM32 50C26.5 50 22 45.2 22 39C22 31.5 30 22 32 18C34 22 42 31.5 42 39C42 45.2 37.5 50 32 50Z" fill="url(#g1)"/><path d="M32 28C32 28 26 35 26 41C26 44.5 28.7 47 32 47C35.3 47 38 44.5 38 41C38 35 32 28 32 28Z" fill="url(#g1)"/></svg>
+        <div class="logo-text-wrap"><span>Candle</span><span>of Hope</span></div>
+    </div>
+    <div class="card">
+        <div class="field-group"><input type="email" id="emailInput" placeholder="البريد الإلكتروني"></div>
+        <div class="field-group"><input type="password" id="passwordInput" placeholder="كلمة المرور"></div>
+        <div id="authError" class="error-text"></div>
+        <div class="luxury-buttons-row">
+            <button class="pill-btn-outer pill-deposit-glow" onclick="login()"><div class="pill-btn-inner pill-deposit-bg"><span class="pill-title" style="color:#fff;">تسجيل الدخول</span></div></button>
+            <button class="pill-btn-outer pill-withdraw-glow" onclick="signup()"><div class="pill-btn-inner pill-withdraw-bg"><span class="pill-title" style="color:#fde047;">حساب جديد</span></div></button>
+        </div>
+    </div>
+</div>
+
+<div id="dashboardSection" class="container hidden">
+    <div class="top-bar">
+        <div class="profile-badge" onclick="openProfileMenu()">
+            <div class="avatar-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <span class="profile-name" id="displayUserName">Ahmed</span>
+        </div>
+        <div class="logo-center">
+            <svg class="logo-flame" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#EAB308"/><stop offset="100%" stop-color="#A16207"/></linearGradient></defs><path d="M32 6C32 6 16 22 16 38C16 48.5 23.2 56 32 56C40.8 56 48 48.5 48 38C48 28 38 18 32 6ZM32 50C26.5 50 22 45.2 22 39C22 31.5 30 22 32 18C34 22 42 31.5 42 39C42 45.2 37.5 50 32 50Z" fill="url(#g2)"/><path d="M32 28C32 28 26 35 26 41C26 44.5 28.7 47 32 47C35.3 47 38 44.5 38 41C38 35 32 28 32 28Z" fill="url(#g2)"/></svg>
+            <div class="logo-text-wrap"><span>Candle</span><span>of Hope</span></div>
+        </div>
+        <div style="width:70px;"></div>
     </div>
 
     <div class="card">
-      <div class="muted">قيمة رأس المال (USDT)</div>
-      <div id="capitalVal" class="capital">0.00</div>
-      <div class="muted" style="margin-bottom:12px;">
-        الحد الأدنى للإيداع: 10 USDT | السحب: 20 USDT (السبت والأحد فقط)
-      </div>
-      <input id="amountInput" type="number" step="0.01" min="0.01" placeholder="أدخل المبلغ" />
-      <input id="noteInput" type="text" placeholder="ملاحظة أو TXID (اختياري)" />
-      <div class="grid">
-        <button id="depBtn" class="btn-dep" type="button">إيداع</button>
-        <button id="witBtn" class="btn-wit" type="button">سحب</button>
-      </div>
-      <div id="msg" class="msg"></div>
+        <div class="balance-label">قيمة رأس المال (USDT)</div>
+        <div class="balance-amount" id="balanceDisplay">0.00</div>
+        <div class="shares-box">
+            <div class="shares-info"><h3>عدد الأسهم</h3><span>كل 200$ = 1 سهم</span></div>
+            <div class="shares-value" id="sharesDisplay">0 سهم</div>
+        </div>
+        <div class="limits-note">الحد الأدنى للإيداع: 10 USDT | السحب: 20 USDT (السبت والأحد فقط)</div>
+        <div class="luxury-buttons-row">
+            <button class="pill-btn-outer pill-deposit-glow" onclick="openDepositModal()">
+                <div class="pill-btn-inner pill-deposit-bg">
+                    <svg class="pill-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="18" height="13" rx="3" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" fill="#ca8a04"/><path d="M11 2v8m0 0l-3-3m3 3l3-3" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div class="pill-text"><span class="pill-title">إيداع</span><span class="pill-subtitle">USDT TRC20</span></div>
+                </div>
+            </button>
+            <button class="pill-btn-outer pill-withdraw-glow" onclick="openWithdrawModal()">
+                <div class="pill-btn-inner pill-withdraw-bg">
+                    <svg class="pill-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="18" height="13" rx="3" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" fill="#ca8a04"/><path d="M11 10V2m0 0L8 5m3-3l3 3" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div class="pill-text"><span class="pill-title">سحب</span><span class="pill-subtitle">السبت والأحد</span></div>
+                </div>
+            </button>
+        </div>
     </div>
 
     <div class="card">
-      <div style="font-weight:800; margin-bottom:6px;">آخر المعاملات</div>
-      <table>
-        <thead>
-          <tr>
-            <th>النوع</th>
-            <th>المبلغ</th>
-            <th>الرصيد بعد</th>
-          </tr>
-        </thead>
-        <tbody id="txBody"></tbody>
-      </table>
+        <div class="section-title">آخر المعاملات</div>
+        <table><thead><tr><th>النوع</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody id="transactionsList"><tr><td colspan="3" style="color:var(--text-muted);">لا توجد معاملات بعد</td></tr></tbody></table>
     </div>
-  </div>
+</div>
+<div id="depositModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <div class="modal-header"><h3>إيداع USDT (TRC20)</h3><button class="close-btn" onclick="closeAllModals()">×</button></div>
+        <div class="wallet-copy-box">
+            <code id="platformWallet">TYourCompanyUSDTWalletAddressTRC20</code>
+            <button class="copy-small-btn" onclick="copyWallet()">نسخ</button>
+        </div>
+        <div class="field-group">
+            <label>1. المبلغ المراد إيداعه (USDT)</label>
+            <input type="number" id="depAmount" placeholder="أدخل المبلغ (الحد الأدنى 10)" step="0.01">
+        </div>
+        <div class="field-group">
+            <label>2. رفع صورة إثبات التحويل</label>
+            <label class="file-upload-label">
+                <span id="fileNameLabel">📷 اضغط لاختيار صورة الإيصال</span>
+                <input type="file" id="depImage" accept="image/*" onchange="updateFileName(this)">
+            </label>
+        </div>
+        <div class="field-group">
+            <label>3. عنوان محفظة USDT الخاصة بك</label>
+            <input type="text" id="depUserWallet" placeholder="أدخل عنوان محفظتك (TRC20)">
+        </div>
+        <div id="depError" class="error-text"></div>
+        <button id="depSubmitBtn" class="btn-ok" onclick="submitDeposit()">تأكيد الإيداع</button>
+    </div>
+</div>
 
-  <script>
-    (function () {
-      const SUPABASE_URL = "https://fkuhhthprhrsswirijxu.supabase.co";
-      const SUPABASE_KEY = "sb_publishable_tiyHpjZn86gHih7l_SVNtQ_Xif-mQlF";
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<div id="withdrawModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <div class="modal-header"><h3>طلب سحب الأرباح</h3><button class="close-btn" onclick="closeAllModals()">×</button></div>
+        <div class="field-group">
+            <label>1. مبلغ السحب (USDT)</label>
+            <input type="number" id="withAmount" placeholder="أدخل المبلغ (الحد الأدنى 20)" step="0.01">
+        </div>
+        <div class="field-group">
+            <label>2. عنوان محفظة USDT للاستلام (TRC20)</label>
+            <input type="text" id="withUserWallet" placeholder="أدخل عنوان محفظتك لاستلام الأرباح">
+        </div>
+        <div id="withError" class="error-text"></div>
+        <button id="withSubmitBtn" class="btn-ok" onclick="submitWithdraw()">تأكيد السحب</button>
+    </div>
+</div>
 
-      const msgEl = document.getElementById("msg");
-      const showMsg = (t, err = false) => {
-        msgEl.textContent = t;
-        msgEl.style.color = err ? "#fca5a5" : "#6ee7b7";
-      };
+<div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <div class="confirm-dialog">
+            <div class="confirm-icon">⏳</div>
+            <p id="confirmMessageText">طلبك قيد المراجعة</p>
+            <button class="btn-ok" onclick="closeAllModals()">موافق</button>
+        </div>
+    </div>
+</div>
 
-      async function loadData() {
-        const { data: { user } } = await sb.auth.getUser();
-        if (!user) {
-          window.location.replace("./index.html");
-          return;
+<div id="profileModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <div class="modal-header"><h3>الملف الشخصي</h3><button class="close-btn" onclick="closeAllModals()">×</button></div>
+        <p id="profileEmailText" style="text-align:center;color:var(--text-muted);margin-bottom:18px;direction:ltr;"></p>
+        <button class="btn-ok" style="background:#ef4444;color:#fff;" onclick="logout()">تسجيل الخروج</button>
+    </div>
+</div>
+<script>
+const SUPABASE_URL = 'https://epcjypatlpkjnfaacmfk.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_PFWpgFTfXzm2YSksqxnKcA_fmhg5x4o';
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let currentBalance = 0;
+
+async function checkSession() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session) {
+        currentUser = session.user;
+        showDashboard();
+    } else {
+        document.getElementById('authSection').classList.remove('hidden');
+    }
+}
+
+async function login() {
+    const email = document.getElementById('emailInput').value.trim();
+    const password = document.getElementById('passwordInput').value;
+    const errEl = document.getElementById('authError');
+    errEl.style.display = 'none';
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) {
+        errEl.style.display = 'block';
+        errEl.textContent = error.message;
+        return;
+    }
+    currentUser = data.user;
+    showDashboard();
+}
+
+async function signup() {
+    const email = document.getElementById('emailInput').value.trim();
+    const password = document.getElementById('passwordInput').value;
+    const errEl = document.getElementById('authError');
+    errEl.style.display = 'none';
+    const { error } = await supabaseClient.auth.signUp({ email, password });
+    if (error) {
+        errEl.style.display = 'block';
+        errEl.textContent = error.message;
+        return;
+    }
+    showConfirmBox('تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.');
+}
+
+async function logout() {
+    await supabaseClient.auth.signOut();
+    location.reload();
+}
+
+async function showDashboard() {
+    document.getElementById('authSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.remove('hidden');
+    const rawName = currentUser.email.split('@')[0].replace(/[^a-zA-Z\u0600-\u06FF]/g, '');
+    const formattedName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : 'Ahmed';
+    document.getElementById('displayUserName').textContent = formattedName;
+    document.getElementById('profileEmailText').textContent = currentUser.email;
+    await loadUserData();
+}
+
+async function loadUserData() {
+    const { data: userData } = await supabaseClient.from('users').select('balance').eq('email', currentUser.email).single();
+    if (userData) {
+        currentBalance = parseFloat(userData.balance || 0);
+        document.getElementById('balanceDisplay').textContent = currentBalance.toFixed(2);
+        const sharesCount = currentBalance / 200;
+        const formattedShares = Number.isInteger(sharesCount) ? sharesCount : sharesCount.toFixed(2).replace(/\.?0+$/, '');
+        document.getElementById('sharesDisplay').textContent = `${formattedShares} سهم`;
+    }
+    const { data: txs } = await supabaseClient.from('transactions').select('*').eq('user_email', currentUser.email).order('created_at', { ascending: false }).limit(10);
+    const tbody = document.getElementById('transactionsList');
+    if (txs && txs.length > 0) {
+        tbody.innerHTML = txs.map(tx => `<tr><td style="color:${tx.type==='deposit'?'#10b981':'#fde047'};font-weight:700;">${tx.type==='deposit'?'إيداع':'سحب'}</td><td dir="ltr">${parseFloat(tx.amount).toFixed(2)} USDT</td><td>${tx.status==='approved'?'مكتمل':tx.status==='rejected'?'مرفوض':'قيد المراجعة'}</td></tr>`).join('');
+    }
+}
+
+function closeAllModals() {
+    document.getElementById('depositModal').classList.add('hidden');
+    document.getElementById('withdrawModal').classList.add('hidden');
+    document.getElementById('confirmModal').classList.add('hidden');
+    document.getElementById('profileModal').classList.add('hidden');
+}
+
+function openDepositModal() {
+    closeAllModals();
+    document.getElementById('depError').style.display = 'none';
+    document.getElementById('depositModal').classList.remove('hidden');
+}
+
+function openWithdrawModal() {
+    closeAllModals();
+    document.getElementById('withError').style.display = 'none';
+    document.getElementById('withdrawModal').classList.remove('hidden');
+}
+
+function openProfileMenu() {
+    closeAllModals();
+    document.getElementById('profileModal').classList.remove('hidden');
+}
+
+function showConfirmBox(message) {
+    closeAllModals();
+    document.getElementById('confirmMessageText').textContent = message;
+    document.getElementById('confirmModal').classList.remove('hidden');
+}
+
+function copyWallet() {
+    const walletText = document.getElementById('platformWallet').textContent;
+    navigator.clipboard.writeText(walletText);
+    alert('تم نسخ عنوان المحفظة!');
+}
+
+function updateFileName(input) {
+    const label = document.getElementById('fileNameLabel');
+    if (input.files && input.files[0]) {
+        label.textContent = '✅ تم اختيار: ' + input.files[0].name;
+    }
+}
+
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+    });
+}
+
+async function submitDeposit() {
+    const amount = parseFloat(document.getElementById('depAmount').value);
+    const fileInput = document.getElementById('depImage');
+    const userWallet = document.getElementById('depUserWallet').value.trim();
+    const errEl = document.getElementById('depError');
+    const btn = document.getElementById('depSubmitBtn');
+    errEl.style.display = 'none';
+
+    if (!amount || amount < 10) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'الحد الأدنى للإيداع هو 10 USDT';
+        return;
+    }
+    if (!fileInput.files || !fileInput.files[0]) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'يرجى رفع صورة إثبات التحويل';
+        return;
+    }
+    if (!userWallet) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'يرجى إدخال عنوان محفظة USDT الخاصة بك';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'جاري الإرسال...';
+
+    try {
+        const imageBase64 = await fileToBase64(fileInput.files[0]);
+        const { error } = await supabaseClient.from('transactions').insert([{
+            user_email: currentUser.email,
+            type: 'deposit',
+            amount: amount,
+            note: `محفظة العميل: ${userWallet}`,
+            receipt_image: imageBase64,
+            status: 'pending'
+        }]);
+        if (error) {
+            await supabaseClient.from('transactions').insert([{
+                user_email: currentUser.email,
+                type: 'deposit',
+                amount: amount,
+                note: `محفظة العميل: ${userWallet}`,
+                status: 'pending'
+            }]);
         }
-        document.getElementById("userEmail").textContent = user.email;
+        document.getElementById('depAmount').value = '';
+        fileInput.value = '';
+        document.getElementById('fileNameLabel').textContent = '📷 اضغط لاختيار صورة الإيصال';
+        document.getElementById('depUserWallet').value = '';
+        showConfirmBox('طلبك قيد المراجعة');
+        await loadUserData();
+    } catch (e) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'حدث خطأ أثناء رفع الطلب، حاول مرة أخرى';
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'تأكيد الإيداع';
+    }
+}
 
-        const { data: profile, error: pErr } = await sb
-          .from("profiles")
-          .select("capital, status")
-          .eq("id", user.id)
-          .single();
+async function submitWithdraw() {
+    const amount = parseFloat(document.getElementById('withAmount').value);
+    const userWallet = document.getElementById('withUserWallet').value.trim();
+    const errEl = document.getElementById('withError');
+    const btn = document.getElementById('withSubmitBtn');
+    errEl.style.display = 'none';
 
-        if (pErr) {
-          showMsg("تعذر قراءة الملف الشخصي: " + pErr.message, true);
-          return;
-        }
+    if (!amount || amount < 20) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'الحد الأدنى للسحب هو 20 USDT';
+        return;
+    }
+    if (amount > currentBalance) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'رصيدك الحالي غير كافٍ لإتمام السحب';
+        return;
+    }
+    if (!userWallet) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'يرجى إدخال عنوان محفظة USDT للاستلام';
+        return;
+    }
 
-        document.getElementById("capitalVal").textContent = Number(profile.capital || 0).toFixed(2);
-        const active = profile.status === "active";
-        document.getElementById("userStatus").textContent = active ? "حالة الحساب: نشط" : "حالة الحساب: مجمّد";
-        document.getElementById("depBtn").disabled = !active;
-        document.getElementById("witBtn").disabled = !active;
+    btn.disabled = true;
+    btn.textContent = 'جاري الإرسال...';
 
-        const { data: txs } = await sb
-          .from("transactions")
-          .select("type, amount, balance_after")
-          .eq("user_id", user.id)
-          .order("created_at", { ascending: false })
-          .limit(15);
+    const { error } = await supabaseClient.from('transactions').insert([{
+        user_email: currentUser.email,
+        type: 'withdraw',
+        amount: amount,
+        note: `محفظة الاستلام: ${userWallet}`,
+        status: 'pending'
+    }]);
 
-        document.getElementById("txBody").innerHTML = (txs || []).map(t => `
-          <tr>
-            <td>${t.type === "deposit" ? "إيداع" : "سحب"}</td>
-            <td>${Number(t.amount).toFixed(2)}</td>
-            <td>${Number(t.balance_after).toFixed(2)}</td>
-          </tr>
-        `).join("");
-      }
+    btn.disabled = false;
+    btn.textContent = 'تأكيد السحب';
 
-      async function runTx(type) {
-        const amount = parseFloat(document.getElementById("amountInput").value);
-        const note = document.getElementById("noteInput").value.trim() || null;
-        if (!Number.isFinite(amount) || amount <= 0) {
-          return showMsg("أدخل مبلغاً صحيحاً أكبر من صفر.", true);
-        }
+    if (error) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'حدث خطأ: ' + error.message;
+        return;
+    }
 
-        const depBtn = document.getElementById("depBtn");
-        const witBtn = document.getElementById("witBtn");
-        depBtn.disabled = witBtn.disabled = true;
+    document.getElementById('withAmount').value = '';
+    document.getElementById('withUserWallet').value = '';
+    showConfirmBox('طلبك قيد المراجعة، تأخذ عملية السحب 24 ساعة');
+    await loadUserData();
+}
 
-        try {
-          const { data, error } = await sb.rpc("process_transaction", {
-            p_type: type,
-            p_amount: amount,
-            p_note: note
-          });
-
-          if (error) {
-            const mapErr = {
-              INSUFFICIENT_FUNDS: "الرصيد غير كافٍ لإتمام السحب.",
-              ACCOUNT_FROZEN: "الحساب مجمّد من الإدارة.",
-              INVALID_AMOUNT: "المبلغ غير صالح."
-            };
-            const key = Object.keys(mapErr).find(k => error.message.includes(k));
-            showMsg(key ? mapErr[key] : error.message, true);
-          } else {
-            const row = Array.isArray(data) ? data[0] : data;
-            if (row && row.new_capital !== undefined) {
-              document.getElementById("capitalVal").textContent = Number(row.new_capital).toFixed(2);
-            }
-            document.getElementById("amountInput").value = "";
-            document.getElementById("noteInput").value = "";
-            showMsg(type === "deposit" ? "تم تسجيل الإيداع بنجاح." : "تم تسجيل السحب بنجاح.");
-          }
-        } finally {
-          await loadData();
-        }
-      }
-
-      document.getElementById("depBtn").addEventListener("click", () => runTx("deposit"));
-      document.getElementById("witBtn").addEventListener("click", () => runTx("withdraw"));
-      document.getElementById("logoutBtn").addEventListener("click", async () => {
-        await sb.auth.signOut();
-        window.location.replace("./index.html");
-      });
-
-      loadData();
-    })();
-  </script>
+checkSession();
+</script>
 </body>
 </html>
+
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+  
