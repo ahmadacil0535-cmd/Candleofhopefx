@@ -1,618 +1,381 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Candle of Hope — تسجيل الدخول</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شمعة الأمل | Candle of Hope</title>
+  <script src="https://jsdelivr.net"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-0: #040b09;
-      --bg-1: #081612;
-      --card: #0c1916;
-      --line: rgba(148, 178, 170, 0.2);
-      --text: #eef6f3;
-      --muted: #9db3ac;
-      --emerald: #16b877;
-      --emerald-2: #0f9660;
-      --gold: #e5b83b;
+      --bg-dark: #070b09;
+      --card-bg: rgba(18, 28, 23, 0.85);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --emerald: #10b981;
+      --emerald-dark: #064e3b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; }
-
-    html, body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at 50% 0%, #103326 0%, var(--bg-1) 48%, var(--bg-0) 100%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
+      font-family: 'Cairo', sans-serif;
     }
 
-    .page {
+    body {
+      background: radial-gradient(circle at top, #0d261c 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
     }
 
-    .top-brand-banner {
+    .container {
       width: 100%;
-      max-width: 1080px;
-      margin: 14px auto 4px;
-      padding: 8px 16px;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .logo-box {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo-icon {
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      text-align: center;
+      background: linear-gradient(145deg, #111c17, #050807);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+      font-size: 32px;
     }
 
-    .top-logo-frame {
-      position: relative;
-      width: 128px;
-      height: 128px;
-      border-radius: 20px;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    .top-logo-frame svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .top-logo-frame img {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: screen;
-      filter: contrast(1.1) saturate(1.04);
-    }
-
-    .top-logo-wordmark {
-      font-size: 25px;
+    .logo-title {
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      direction: ltr;
-      line-height: 1.2;
-    }
-
-    .top-logo-wordmark .gold { color: var(--gold); }
-    .top-logo-wordmark .of,
-    .top-logo-wordmark .white { color: var(--text); }
-
-    .scene {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 10px 16px 14px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .left-stage {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .hero-copy {
-      margin: 4px auto;
-      max-width: 640px;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.75;
-      color: #b8d4ca;
-      padding: 8px 14px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-copy .hero-em { color: var(--text); font-weight: 700; }
-    .hero-copy .hero-gold {
-      background: linear-gradient(90deg, #f3cf68 0%, #e5b83b 55%, #c9961d 100%);
+      background: linear-gradient(to right, var(--gold), var(--gold-light), var(--gold));
       -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      font-weight: 800;
-    }
-    .hero-copy .hero-profit { color: #34d399; font-weight: 700; }
-
-    .auth-card {
-      background: linear-gradient(180deg, rgba(14, 29, 25, 0.94), rgba(7, 16, 13, 0.96));
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      margin: 0 0 14px;
-      color: var(--muted);
+    .logo-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      margin-bottom: 18px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
       font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(5, 10, 8, 0.8);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #b8860b, #f1c40f, #d4af37);
+      color: #000;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .balance-box { text-align: center; padding: 10px 0 20px; }
+    .balance-label { color: var(--text-muted); font-size: 14px; }
+    .balance-amount { font-size: 38px; font-weight: 800; color: #fff; margin: 5px 0; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: rgba(10, 18, 14, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 16px;
+      padding: 16px 12px;
       text-align: center;
     }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: #cfe0da; margin-bottom: 5px; }
+    .stat-title { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .stat-value { font-size: 20px; font-weight: 800; color: var(--gold-light); }
+    .stat-profit { color: var(--emerald); }
 
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .input-wrap input {
-      width: 100%;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #07120f;
-      color: var(--text);
-      padding: 0 12px 0 38px;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.18s ease;
-    }
-
-    .input-wrap input:focus { border-color: var(--emerald); }
-
-    .toggle-eye {
-      position: absolute;
-      left: 10px;
-      background: none;
-      border: 0;
-      color: var(--muted);
+    .btn-deposit {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--emerald);
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
       cursor: pointer;
-      font-size: 14px;
-      padding: 4px;
     }
 
-    .row-meta {
+    .btn-withdraw {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #1a1a1a, #2c2511);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      margin: 8px 0 14px;
-      gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 15px;
     }
 
-    .check { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; }
-
-    .link-btn {
-      background: none;
-      border: 0;
-      padding: 0;
-      color: var(--gold);
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .btn-signin {
-      width: 100%;
-      height: 44px;
-      border: 0;
-      border-radius: 11px;
-      background: linear-gradient(180deg, #19c37d 0%, var(--emerald-2) 100%);
-      color: #042015;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .divider { text-align: center; color: var(--muted); font-size: 12px; margin: 14px 0 10px; }
-    .oauth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .oauth button {
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #091613;
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .switch-line { text-align: center; margin-top: 12px; font-size: 12px; color: var(--muted); }
-    .msg { margin-top: 10px; font-size: 12px; color: #6ee7b7; min-height: 18px; text-align: center; }
-
-    .legal-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding: 10px 16px 18px;
-    }
-
-    .legal-btn {
-      border: 0;
-      background: transparent;
-      color: rgba(157, 179, 172, 0.85);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 8px;
-    }
-
-    .legal-btn:hover {
-      color: #6ee7b7;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .hide { display: none !important; }
-
-    .legal-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 9, 7, 0.82);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 999;
-    }
-
-    .legal-box {
-      width: 100%;
-      max-width: 620px;
-      max-height: 84vh;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, #0c1a16 0%, #07120f 100%);
-      border: 1px solid rgba(22, 184, 119, 0.28);
-      border-radius: 16px;
-      padding: 22px;
-      color: var(--text);
-      text-align: right;
-      direction: rtl;
-    }
-
-    .legal-box h3 { margin: 0 0 12px; font-size: 17px; color: #34d399; line-height: 1.5; }
-
-    .legal-scroll {
-      overflow-y: auto;
-      padding-left: 6px;
-      margin-bottom: 16px;
+    .logout-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 6px 14px;
+      border-radius: 8px;
       font-size: 13px;
-      line-height: 1.85;
-      color: #c7dbd4;
-    }
-
-    .legal-scroll h4 { margin: 14px 0 6px; font-size: 14px; color: var(--gold); }
-    .legal-scroll ul { margin: 4px 0 12px; padding-right: 18px; }
-    .legal-scroll li { margin-bottom: 6px; }
-
-    .legal-close {
-      align-self: flex-start;
-      border: 0;
-      border-radius: 9px;
-      padding: 8px 18px;
-      background: linear-gradient(180deg, #19c37d 0%, #109b63 100%);
-      color: #052317;
-      font-weight: 800;
       cursor: pointer;
     }
 
-    @media (max-width: 960px) {
-      .scene { grid-template-columns: 1fr; gap: 14px; padding: 10px 12px 14px; }
-      .hero-copy { font-size: 14.5px; }
-    }
+    .hidden { display: none; }
+    .msg { text-align: center; font-size: 13px; margin-top: 12px; color: var(--gold-light); }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="top-brand-banner" aria-label="Candle of Hope">
-      <div class="top-logo-frame">
-        <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
-          <path d="M90 24C74 44 72 60 82 74C86 80 94 80 98 74C108 60 106 44 90 24Z" stroke="#e5b83b" stroke-width="5.5" fill="#071511" />
-          <path d="M90 42C83 52 82 60 87 67C89 70 91 70 93 67C98 60 97 52 90 42Z" stroke="#e5b83b" stroke-width="3.5" fill="none" />
-          <rect x="86" y="75" width="8" height="44" fill="#16b877" />
-          <rect x="46" y="114" width="16" height="32" fill="#e5b83b" />
-          <rect x="68" y="102" width="16" height="44" fill="#16b877" />
-          <rect x="96" y="106" width="16" height="40" fill="#16b877" />
-          <rect x="118" y="88" width="16" height="58" fill="#e5b83b" />
-          <path d="M44 115L78 82L99 103L142 56" stroke="#e5b83b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-          <polygon points="152,46 126,52 144,70" fill="#e5b83b" />
-        </svg>
-        <img
-          id="brandLogo"
-          src="./assets/logo.png?v=3"
-          alt="Candle of Hope"
-        />
+
+  <div class="container">
+    <!-- الشعار -->
+    <div class="logo-box">
+      <div class="logo-icon">🕯️</div>
+      <div class="logo-title">شمعة الأمل</div>
+      <div class="logo-sub">CANDLE OF HOPE</div>
+    </div>
+
+    <!-- 1. قسم تسجيل الدخول -->
+    <div id="login-section" class="card">
+      <h3 style="text-align:center; margin-bottom:18px; color:var(--gold-light);">تسجيل الدخول للمنصة</h3>
+      <div class="form-group">
+        <label>اسم المستخدم</label>
+        <input type="text" id="username" placeholder="أدخل اسم المستخدم">
       </div>
-      <div class="top-logo-wordmark">
-        <span class="gold">Candle</span> <span class="of">of</span> <span class="white">Hope</span>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="password" placeholder="••••••••">
       </div>
-    </header>
+      <button class="btn-gold" onclick="handleLogin()">دخول</button>
+      <div id="login-msg" class="msg"></div>
+    </div>
 
-    <main class="scene">
-      <section class="left-stage" aria-label="الرسالة التعريفية">
-        <p class="hero-copy">
-          <span class="hero-em">استثمر أموالك</span> عبر
-          <span class="hero-gold">نظام المحفظة المُجمّعة</span>، واحصل على
-          <span class="hero-profit">ارباح يوميا معنا</span>
-        </p>
-      </section>
-
-      <section class="auth-card" aria-label="نموذج الدخول">
-        <p id="formSubtitle" class="subtitle">سجّل الدخول إلى حساب التداول الخاص بك</p>
-
-        <form id="authForm">
-          <div id="nameField" class="field hide">
-            <label for="fullName">الاسم الكامل</label>
-            <div class="input-wrap">
-              <input id="fullName" type="text" placeholder="اسمك الكامل" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="email">البريد الإلكتروني</label>
-            <div class="input-wrap">
-              <input id="email" type="email" required placeholder="name@example.com" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="password">كلمة المرور</label>
-            <div class="input-wrap">
-              <input id="password" type="password" required placeholder="••••••••" />
-              <button type="button" id="toggleEyeBtn" class="toggle-eye" aria-label="إظهار كلمة المرور">👁</button>
-            </div>
-          </div>
-
-          <div class="row-meta">
-            <label class="check"><input id="remember" type="checkbox" /> تذكرني</label>
-            <button type="button" id="resetPassBtn" class="link-btn">نسيت كلمة المرور؟</button>
-          </div>
-
-          <button type="submit" class="btn-signin">
-            <span id="btnLabel">تسجيل الدخول</span>
-            <span>←</span>
-          </button>
-          <div id="authMsg" class="msg"></div>
-        </form>
-
-        <div class="divider">أو المتابعة عبر</div>
-        <div class="oauth">
-          <button type="button" id="appleAuthBtn" aria-label="Apple">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.6 13c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.1-.8-2.1-3.1zM14.5 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" />
-            </svg>
-          </button>
-          <button type="button" id="googleAuthBtn" aria-label="Google">G</button>
+    <!-- 2. لوحة تحكم العميل -->
+    <div id="dashboard-section" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <span id="welcome-user" style="font-size:14px; color:var(--gold-light);">مرحباً بك</span>
+          <button class="logout-btn" onclick="logout()">خروج</button>
         </div>
 
-        <div class="switch-line">
-          <span id="switchText">ليس لديك حساب؟</span>
-          <button id="switchBtn" type="button" class="link-btn">إنشاء حساب</button>
+        <!-- إجمالي الرصيد -->
+        <div class="balance-box">
+          <div class="balance-label">إجمالي الرصيد الحالي</div>
+          <div class="balance-amount" id="total-balance">$0.00</div>
         </div>
-      </section>
-    </main>
 
-    <footer id="legalBar" class="legal-bar" dir="rtl" aria-label="روابط الصفحة">
-      <button type="button" class="legal-btn" data-info="about">من نحن</button>
-      <button type="button" class="legal-btn" data-info="terms">الشروط والبنود</button>
-      <button type="button" class="legal-btn" data-info="support">الدعم</button>
-    </footer>
-  </div>
+        <!-- خانتي الأسهم ونسبة الربح اليومية -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-title">عدد الأسهم وقيمة رأس المال</div>
+            <div class="stat-value" id="shares-capital">0 سهم / $0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">نسبة الربح اليومية</div>
+            <div class="stat-value stat-profit" id="daily-profit">+0.00%</div>
+          </div>
+        </div>
 
-  <div id="infoModal" class="legal-modal hide">
-    <div class="legal-box">
-      <h3 id="infoTitle"></h3>
-      <div id="infoBody" class="legal-scroll"></div>
-      <button type="button" id="closeInfoBtn" class="legal-close">إغلاق</button>
+        <!-- أزرار الإيداع والسحب -->
+        <div class="actions-grid">
+          <button class="btn-deposit" onclick="openTransaction('deposit')">↓ إيداع</button>
+          <button class="btn-withdraw" onclick="openTransaction('withdraw')">↑ سحب</button>
+        </div>
+      </div>
+
+      <!-- نافذة طلب إيداع / سحب سريعة -->
+      <div id="tx-box" class="card hidden">
+        <h4 id="tx-title" style="margin-bottom:12px; color:var(--gold-light);">طلب معاملة</h4>
+        <div class="form-group">
+          <label>المبلغ ($)</label>
+          <input type="number" id="tx-amount" placeholder="أدخل المبلغ">
+        </div>
+        <button class="btn-gold" onclick="submitTransaction()">إرسال الطلب للإدارة</button>
+        <div id="tx-msg" class="msg"></div>
+      </div>
     </div>
   </div>
-
   <script>
-    (function () {
-      const SUPABASE_URL = "https://fkuhhthprhrsswirijxu.supabase.co";
-      const SUPABASE_KEY = "sb_publishable_tiyHpjZn86gHih7l_SVNtQ_Xif-mQlF";
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // إعدادات الاتصال بـ Supabase
+    const SUPABASE_URL = 'https://epcjypatlpkjnfaacmfk.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_PFWpgFTfXzm2YSksqxnKcA_fmhg5x4o';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-      let isSignUp = false;
+    let currentUser = null;
+    let currentTxType = '';
 
-      const logoEl = document.getElementById("brandLogo");
-      if (logoEl) {
-        logoEl.addEventListener("load", () => {
-          if (logoEl.previousElementSibling) {
-            logoEl.previousElementSibling.style.display = "none";
-          }
-        });
-        logoEl.addEventListener("error", () => {
-          if (!logoEl.dataset.fallbackTried) {
-            logoEl.dataset.fallbackTried = "1";
-            logoEl.src = "./assets/logo.jpg?v=3";
-          } else {
-            logoEl.style.display = "none";
-          }
-        });
+    async function handleLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const msg = document.getElementById('login-msg');
+
+      if (!username || !password) {
+        msg.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور';
+        return;
       }
 
-      const infoData = {
-        about: {
-          title: "من نحن: في Candle of Hope.. نُضيء لك طريق الاستثمار الذكي",
-          html: `
-            <p>في عالم الأسواق المالية المتسارع، يبحث كل مستثمر عن شريك يجمع بين الخبرة الحقيقية، الرؤية الواضحة، والشفافية المطلقة. من هنا انطلقت منصة Candle of Hope (شمعة الأمل) لتكون جسرك الآمن والمنظّم نحو أسواق تداول العملات الأجنبية (الفوركس)، عبر نموذج استثماري مبتكر يعتمد على نظام الأسهم المرنة.</p>
-            <h4>رؤيتنا ورسالتنا</h4>
-            <ul>
-              <li><strong>رؤيتنا:</strong> أن نكون الخيار الأول والموثوق للمستثمرين الطموحين الباحثين عن تنمية رؤوس أموالهم في سوق الفوركس دون الحاجة لقضاء ساعات طويلة في التحليل الفني المعقد أو مراقبة الشاشات.</li>
-              <li><strong>رسالتنا:</strong> تبسيط الوصول إلى الفرص الاستثمارية الحقيقية من خلال إدارة احترافية لرأس المال، قائمة على الانضباط الصارم، إدارة المخاطر، والوضوح التام في كل خطوة.</li>
-            </ul>
-            <h4>لماذا يختار المستثمرون العمل مع Candle of Hope؟</h4>
-            <ul>
-              <li><strong>نظام أسهم واضح ومرن:</strong> تبلغ قيمة السهم الواحد 200 دولار أمريكي ($200) لتسهيل البدء وتوسيع الاستثمار تدريجياً.</li>
-              <li><strong>إدارة تداول احترافية وعوائد تنافسية:</strong> استهداف عوائد يومية تتراوح بين 3% إلى 5% من قيمة الأسهم المستثمرة مع إدارة مخاطر صارمة.</li>
-              <li><strong>الشفافية والواقعية:</strong> التداول يتضمن احتمالية الربح والخسارة معاً.</li>
-              <li><strong>معاملات مالية سريعة وآمنة:</strong> اعتماد عملة USDT على شبكة TRC20.</li>
-              <li><strong>جدول سحب منتظم:</strong> معالجة طلبات السحب يومي السبت والأحد من كل أسبوع.</li>
-            </ul>
-          `
-        },
-        terms: {
-          title: "الشروط والأحكام العامة للاستثمار في سوق الفوركس (نظام الأسهم)",
-          html: `
-            <p>مرحباً بك في منصة Candle of Hope. يُرجى قراءة هذه الشروط والأحكام بعناية قبل البدء في استخدام المنصة أو شراء أي أسهم استثمارية.</p>
-            <h4>1. الأهلية والتسجيل</h4>
-            <ul>
-              <li><strong>السن القانوني:</strong> 18 عاماً فأكثر.</li>
-              <li><strong>صحة البيانات:</strong> يلتزم المستثمر بتقديم بيانات صحيحة وحماية بيانات الدخول.</li>
-              <li><strong>حساب واحد لكل مستخدم:</strong> يُمنع تعدد الحسابات للتحايل على الحدود.</li>
-            </ul>
-            <h4>2. آلية الاستثمار ونظام الأسهم</h4>
-            <ul>
-              <li><strong>قيمة السهم:</strong> 200 دولار أمريكي ($200).</li>
-              <li><strong>توزيع الأرباح:</strong> تقديرية بين 3% إلى 5% يومياً حسب أداء التداول الفعلي.</li>
-            </ul>
-            <h4>3. إقرار المخاطر</h4>
-            <ul>
-              <li>سوق الفوركس متقلب ويحمل احتمالية الربح والخسارة ولا يضمن أرباحاً ثابتة.</li>
-            </ul>
-            <h4>4. سياسة الإيداع والسحب</h4>
-            <ul>
-              <li><strong>وسيلة الدفع:</strong> USDT على شبكة TRC20 فقط.</li>
-              <li><strong>الحد الأدنى للإيداع:</strong> 10 USDT.</li>
-              <li><strong>الحد الأدنى للسحب:</strong> 20 USDT.</li>
-              <li><strong>مواعيد السحب:</strong> يومي السبت والأحد فقط.</li>
-            </ul>
-          `
-        },
-        support: {
-          title: "الدعم",
-          html: `
-            <p>فريق دعم <strong>Candle of Hope</strong> جاهز لمساعدتك في استفسارات الإيداع عبر USDT TRC20، متابعة حالة الطلبات، ومواعيد السحب الأسبوعية.</p>
-            <ul>
-              <li><strong>مواعيد متابعة الطلبات:</strong> يومياً، مع تخصيص يومي السبت والأحد لمعالجة طلبات السحب.</li>
-              <li><strong>ملاحظة أمنية:</strong> تأكد دائماً من مطابقة عنوان المحفظة وشبكة TRC20 قبل إرسال أي تحويل.</li>
-            </ul>
-          `
-        }
-      };
+      msg.textContent = 'جاري التحقق...';
 
-      const msgEl = document.getElementById("authMsg");
-      const showMsg = (text, isError = false) => {
-        msgEl.textContent = text;
-        msgEl.style.color = isError ? "#fca5a5" : "#6ee7b7";
-      };
+      const { data, error } = await supabaseClient
+        .from('users')
+        .select('*')
+        .eq('username', username)
+        .eq('password', password)
+        .single();
 
-      function openInfo(key) {
-        const item = infoData[key] || infoData.support;
-        document.getElementById("infoTitle").textContent = item.title;
-        document.getElementById("infoBody").innerHTML = item.html;
-        document.getElementById("infoModal").classList.remove("hide");
+      if (error || !data) {
+        msg.textContent = 'بيانات الدخول غير صحيحة';
+        return;
       }
 
-      function closeInfo() {
-        document.getElementById("infoModal").classList.add("hide");
+      if (data.is_banned) {
+        msg.textContent = 'تم حظر هذا الحساب، تواصل مع الإدارة';
+        return;
       }
 
-      document.getElementById("switchBtn").addEventListener("click", () => {
-        isSignUp = !isSignUp;
-        document.getElementById("nameField").classList.toggle("hide", !isSignUp);
-        document.getElementById("formSubtitle").textContent = isSignUp
-          ? "ابدأ حساب التداول الخاص بك"
-          : "سجّل الدخول إلى حساب التداول الخاص بك";
-        document.getElementById("btnLabel").textContent = isSignUp ? "إنشاء حساب" : "تسجيل الدخول";
-        document.getElementById("switchText").textContent = isSignUp ? "لديك حساب بالفعل؟" : "ليس لديك حساب؟";
-        document.getElementById("switchBtn").textContent = isSignUp ? "تسجيل الدخول" : "إنشاء حساب";
-        showMsg("");
-      });
+      currentUser = data;
+      showDashboard();
+    }
 
-      document.getElementById("toggleEyeBtn").addEventListener("click", () => {
-        const p = document.getElementById("password");
-        p.type = p.type === "password" ? "text" : "password";
-      });
+    function showDashboard() {
+      document.getElementById('login-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
 
-      document.getElementById("resetPassBtn").addEventListener("click", async () => {
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        if (!email) return showMsg("أدخل بريدك الإلكتروني أولاً.", true);
-        const { error } = await sb.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + window.location.pathname
-        });
-        showMsg(error ? error.message : "تم إرسال رابط إعادة التعيين إلى بريدك.", Boolean(error));
-      });
+      document.getElementById('welcome-user').textContent = `مرحباً، ${currentUser.username}`;
+      document.getElementById('total-balance').textContent = `$${Number(currentUser.balance || 0).toLocaleString()}`;
+      
+      const shares = currentUser.shares || 0;
+      const capital = currentUser.capital || currentUser.balance || 0;
+      document.getElementById('shares-capital').textContent = `${shares} سهم / $${Number(capital).toLocaleString()}`;
+      
+      const profit = currentUser.profit_rate || 0;
+      document.getElementById('daily-profit').textContent = `+${profit}%`;
+    }
 
-      document.getElementById("appleAuthBtn").addEventListener("click", async () => {
-        const { error } = await sb.auth.signInWithOAuth({
-          provider: "apple",
-          options: { redirectTo: window.location.origin + window.location.pathname }
-        });
-        if (error) showMsg("تعذر الدخول عبر Apple: " + error.message, true);
-      });
+    function openTransaction(type) {
+      currentTxType = type;
+      const box = document.getElementById('tx-box');
+      const title = document.getElementById('tx-title');
+      box.classList.remove('hidden');
+      title.textContent = type === 'deposit' ? 'طلب إيداع رصيد جديد' : 'طلب سحب أرباح / رصيد';
+      document.getElementById('tx-msg').textContent = '';
+    }
 
-      document.getElementById("googleAuthBtn").addEventListener("click", async () => {
-        const { error } = await sb.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: window.location.origin + window.location.pathname }
-        });
-        if (error) showMsg("تعذر الدخول عبر Google: " + error.message, true);
-      });
+    async function submitTransaction() {
+      const amount = parseFloat(document.getElementById('tx-amount').value);
+      const msg = document.getElementById('tx-msg');
 
-      document.getElementById("authForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const password = document.getElementById("password").value;
-        const fullName = document.getElementById("fullName").value.trim();
-        if (!email) return;
+      if (!amount || amount <= 0) {
+        msg.textContent = 'يرجى إدخال مبلغ صحيح';
+        return;
+      }
 
-        try {
-          sessionStorage.setItem("candle_user_email", email);
-          localStorage.setItem("candle_user_email", email);
-        } catch (_) {}
+      const { error } = await supabaseClient.from('transactions').insert([{
+        user_id: currentUser.id,
+        username: currentUser.username,
+        type: currentTxType,
+        amount: amount,
+        status: 'pending'
+      }]);
 
-        if (isSignUp) {
-          const { error } = await sb.auth.signUp({
-            email,
-            password,
-            options: {
-              data: { full_name: fullName },
-              emailRedirectTo: window.location.origin + window.location.pathname
-            }
-          });
-          if (error) return showMsg("فشل التسجيل: " + error.message, true);
-          showMsg("تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجل الدخول.");
-        } else {
-          const { error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) return showMsg("فشل الدخول: " + error.message, true);
-          showMsg("تم تسجيل الدخول بنجاح.");
-          window.location.assign("./dashboard.html");
-        }
-      });
+      if (error) {
+        msg.textContent = 'حدث خطأ أثناء إرسال الطلب';
+      } else {
+        msg.textContent = 'تم إرسال طلبك بنجاح وهو قيد المراجعة';
+        document.getElementById('tx-amount').value = '';
+      }
+    }
 
-      document.querySelectorAll(".legal-btn[data-info]").forEach((btn) => {
-        btn.addEventListener("click", () => openInfo(btn.dataset.info));
-      });
-
-      document.getElementById("closeInfoBtn").addEventListener("click", closeInfo);
-      document.getElementById("infoModal").addEventListener("click", (e) => {
-        if (e.target === e.currentTarget) closeInfo();
-      });
-    })();
+    function logout() {
+      currentUser = null;
+      document.getElementById('dashboard-section').classList.add('hidden');
+      document.getElementById('login-section').classList.remove('hidden');
+      document.getElementById('login-msg').textContent = '';
+    }
   </script>
 </body>
 </html>
 
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  
